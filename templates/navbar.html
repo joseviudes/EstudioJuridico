@@ -1,0 +1,136 @@
+{% load static %}
+
+{% block content %}
+<header class="header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="{% url 'index' %}" title="Inicio">
+                <img src="{% static 'images/escamas.png' %}" alt="EstudioJuridicoLogo" style="height: 24px;">
+            </a>
+            
+            <!-- Botón para colapsar el menú en pantallas pequeñas -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menú de navegación -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <!-- Grupo de navegación izquierdo, cerca del logo -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    
+                    {% if not user.is_authenticated %}
+                        <!-- Opciones visibles solo para usuarios no autenticados -->
+                        <li class="nav-item">
+                            <a class="nav-link scroll-link" href="#quienes-somos">¿Quiénes Somos?</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link scroll-link" href="#ubicacion">¿Dónde Estamos?</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link scroll-link" href="#contacto">Contacto</a>
+                        </li>
+                    {% endif %}
+                    
+                    {% if user.is_authenticated %}
+                        <!-- Opciones visibles solo para usuarios autenticados según su rol -->
+                        {% if request.user.rol == "Admin"%}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'profesionales' %}">Profesionales</a>
+                            </li>
+                        {% endif %}
+                        {% if request.user.rol == "Admin" or request.user.rol == "Abogado" or request.user.rol == "Secretaria" %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'clientes' %}">Clientes</a>
+                            </li>
+                        {% endif %}
+                        {% if request.user.rol == "Admin" or request.user.rol == "Abogado" or request.user.rol == "Secretaria" %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'expedientes' %}">Expedientes</a>
+                            </li>
+                        {% endif %}
+                        {% if request.user.rol == "Cliente" %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'expedientes' %}">Mis expedientes</a>
+                            </li>
+                        {% endif %}
+                        
+                        {% if request.user.rol == "Admin" or request.user.rol == "Secretaria" %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'turnos' %}">Turnos</a>
+                        </li>
+                        {% endif %}
+
+                        {% if request.user.rol == "Cliente" %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'turnos' %}">Solicitar turno</a>
+                            </li>
+                        {% endif %}
+            
+                        {% if request.user.rol == "Admin" or request.user.rol == "Abogado" or request.user.rol == "Secretaria" %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'agenda' %}">Agenda</a>
+                            </li>
+                        {% endif %}
+                        {% if request.user.rol == "Admin" or request.user.rol == "Abogado" or request.user.rol == "Secretaria"%}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'informes' %}">Informes</a>
+                            </li>
+                        {% endif %}
+                        {% if request.user.rol == 'Admin' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'usuarios' %}">Usuarios</a>
+                            </li>
+                        {% endif %}
+                    {% endif %}
+                </ul>
+
+                <!-- Link de login o logout en el extremo derecho -->
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    {% if user.is_authenticated %}
+                        <!-- Menú desplegable de usuario -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li>
+                                    <span class="dropdown-item-text">
+                                        Logeado como: <strong>{{ user.username }}</strong>
+                                    </span>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="text-right dropdown-item text-danger" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i> Salir</a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <!-- Mostrar opción de login si no está autenticado -->
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{% url 'login' %}">Ingresar</a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    // Desplazamiento suave para los links con la clase 'scroll-link'
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll(".scroll-link").forEach(link => {
+            link.addEventListener("click", function(event) {
+                event.preventDefault();
+                const targetId = this.getAttribute("href").substring(1);
+                document.getElementById(targetId).scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+    });
+</script>
+
+{% endblock content %}

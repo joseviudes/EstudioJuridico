@@ -1,0 +1,15 @@
+# Entorno
+.env
+*.sqlite3
+backup.jsonr
+
+# Python
+__pycache__/
+*.py[cod]
+env/
+venv/
+.venv/
+
+# Django
+/staticfiles/
+/media/

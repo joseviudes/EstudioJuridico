@@ -1,0 +1,174 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="header-bg text-center section" >
+        <img src="{% static 'images/logo_abogado.png' %}" alt="Logo del Estudio Jurídico" class="img-fluid mb-4" style="height: 150px;">
+        
+        <h1 class="display-5 fw-bold text-primary section-title">Estudio Jurídico</h1>
+        <h2 class="text-dark">Dra. Ramona Concepción Aquino</h2>
+        <p class="lead text-muted">Defendiendo sus derechos con integridad y profesionalismo.</p>
+    </div>
+    <hr class="hr-separador">
+    
+    <!-- Sección ¿Quiénes Somos? -->
+    <div id="quienes-somos" class="about-section mt-5 section" >
+        <h3 class="fw-semibold text-center">¿Quiénes Somos?</h3>
+        <br>
+        <p class="text-muted fs-5 text-center">En el Estudio Jurídico de la Dra. Ramona Concepción Aquino, nos dedicamos a brindar asesoramiento legal confiable y profesional. Con una trayectoria comprobada, nuestro equipo se especializa en diversas áreas del derecho, garantizando un servicio integral y personalizado a nuestros clientes.</p>
+    </div>
+
+    <hr class="hr-separador">
+
+    <!-- Sección Áreas Legales -->
+    <div id="areas-legales" class="mt-5 section" >
+        <h3 class="fw-semibold text-center">Áreas Legales</h3>
+        <br>
+        <div class="row g-4">
+            <!-- Card: Derecho de la Seguridad Social -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-primary" style="background-color: #f8d7da;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Derecho de la Seguridad Social</h5>
+                        <p class="card-text text-muted">Asesoramiento en pensiones, jubilaciones y derechos ante el sistema de seguridad social.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card: Derecho Laboral -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-primary" style="background-color: #d1ecf1;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Derecho Laboral</h5>
+                        <p class="card-text text-muted">Defensa de los derechos laborales relacionados con pensiones y jubilaciones laborales.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card: Derecho de Familia -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-primary" style="background-color: #fff3cd;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Derecho de Familia</h5>
+                        <p class="card-text text-muted">Asesoría en pensiones alimentarias, divorcios y conflictos familiares relacionados con la manutención.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card: Derecho Sucesorio -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-primary" style="background-color: #d4edda;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Derecho Sucesorio</h5>
+                        <p class="card-text text-muted">Asistencia en juicios sucesorios y distribución de bienes tras el fallecimiento de un familiar.</p>
+                        <p></p
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="hr-separador">
+    
+    <!-- Sección Ubicación del Estudio -->
+    <div id="ubicacion" class="mt-5 section" >
+        <h3 class="fw-semibold text-center">Ubicación del Estudio</h3>
+        <br>
+        <p class="text-muted fs-5 text-center">Estamos en Avenida Juan Bautista Alberdi 1988, Corrientes Capital..</p>
+        <div class="map-container mt-3">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.545482590405!2d-58.83401262499156!3d-27.47170608276588!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945c2b3333ad0fbb%3A0x5455079b42f67494!2sAv.%20Juan%20Bautista%20Alberdi%201988%2C%20Corrientes!5e0!3m2!1ses!2sar!4v1700170892519!5m2!1ses!2sar"
+                width="100%"
+                height="400"
+                style="border:0; border-radius: 8px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Sección Contacto -->
+    <div id="contacto" class="contacto mt-5 section">
+        <h3 class="fw-semibold text-center">Contacto</h3>
+        <p class="text-muted text-center">¿Tenes alguna pregunta o deseas realizar una consulta? Escríbinos y te responderemos lo antes posible.</p>
+        
+        <!-- Formulario de Contacto -->
+        <form class="formulario-contacto">
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-enviar">Enviar</button>
+        </form>
+    </div>
+
+    <!-- JavaScript para el desplazamiento suave -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll(".scroll-link").forEach(link => {
+                link.addEventListener("click", function(event) {
+                    event.preventDefault();
+                    const targetId = this.getAttribute("href").substring(1);
+                    document.getElementById(targetId).scrollIntoView({
+                        behavior: "smooth"
+                    });
+                });
+            });
+        });
+    </script>
+</div>
+
+{% comment %} <style>
+    /* Fondo degradado suave */
+    body {
+        background: url("{% static 'images/fondo_cielo.png' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+    }
+    
+    /* Sombra en el borde superior de cada sección */
+    .section {
+        box-shadow: 0 -2px 10px rgba(0, 123, 255, 0.1);
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8); /* Fondo blanco translúcido */
+            border-radius: 8px;
+    }
+
+    /* Bordes sutiles en las cajas o contenedores */
+    .about-section, .contacto {
+        border: 1px solid rgba(0, 123, 255, 0.1);
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    /* Estilo de las cards */
+    .card {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 10 10'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23cccccc' /%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 40px 40px; /* Ajusta el tamaño del patrón */
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    .card-text {
+        font-size: 1rem;
+        color: #6c757d;
+    }
+</style> {% endcomment %}
+
+{% endblock content %}

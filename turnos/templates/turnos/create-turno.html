@@ -1,0 +1,132 @@
+{% extends "main.html" %}
+
+{% block content %}
+<br>
+<div class="my-4">
+    <h2>
+        <i class="bi bi-calendar-plus"></i> Gestión de Turnos
+    </h2>
+</div>
+<hr>
+
+<h5 class="mb-4">Nuevo turno</h5>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <form method="POST" class="mb-5 p-4 shadow-sm bg-white rounded">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <!-- Contenedor de los botones -->
+                <div class="d-flex justify-content-start">
+                    <!-- Botón de Crear -->
+                    <button type="submit" class="btn btn-success me-2">Agendar</button>
+                    <!-- Botón de Cancelar -->
+                    <a href="{% url 'turnos' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        {% comment %} <div class="col-md-6">
+            <h5>Horarios ocupados</h5>
+            <ul id="horariosOcupadosList" class="list-group">
+                <!-- Aquí se cargarán los horarios ocupados -->
+            </ul>
+        </div> {% endcomment %}
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Elementos del DOM
+        const dateInput = document.getElementById("id_dia");
+        const profesionalInput = document.getElementById("id_profesional"); // Puede ser null si no está en el formulario
+        const horariosOcupadosList = document.getElementById("horariosOcupadosList");
+
+        // Verificar que el campo de fecha exista
+        if (!dateInput) {
+            console.error("No se encontró el elemento con ID 'id_dia'.");
+            return;
+        }
+
+        // Función para obtener los horarios ocupados
+        function actualizarHorariosOcupados() {
+            const diaSeleccionado = dateInput.value;
+            const profesionalSeleccionado = profesionalInput ? profesionalInput.value : null;
+
+            if (diaSeleccionado && profesionalSeleccionado) {
+                fetch(`/horarios_ocupados/?dia=${diaSeleccionado}&profesional_dni=${profesionalSeleccionado}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        horariosOcupadosList.innerHTML = ""; // Limpiar la lista actual
+
+                        if (data.horarios_ocupados && data.horarios_ocupados.length > 0) {
+                            data.horarios_ocupados.forEach(function (horario) {
+                                const listItem = document.createElement("li");
+                                listItem.textContent = horario;
+                                listItem.classList.add("list-group-item");
+                                horariosOcupadosList.appendChild(listItem);
+                            });
+                        } else {
+                            const listItem = document.createElement("li");
+                            listItem.textContent = "No hay horarios ocupados para este día.";
+                            listItem.classList.add("list-group-item");
+                            horariosOcupadosList.appendChild(listItem);
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error al obtener los horarios ocupados:", error);
+                    });
+            } else if (!profesionalSeleccionado) {
+                console.warn("El campo 'profesional' no está presente o seleccionado. No se actualizarán los horarios ocupados.");
+            }
+        }
+
+        // Escuchar cambios en el campo "id_dia"
+        dateInput.addEventListener("change", function () {
+            const selectedDate = new Date(this.value);
+            const day = selectedDate.getDay(); // 0 = Domingo, 6 = Sábado
+
+            if (day === 0 || day === 6) {
+                alert("No se permiten turnos los sábados o domingos.");
+                this.value = ""; // Limpia el valor si es un fin de semana
+                return;
+            }
+
+            // Actualizar horarios ocupados al seleccionar fecha
+            actualizarHorariosOcupados();
+        });
+
+        // Escuchar cambios en el campo "id_profesional" (si existe)
+        if (profesionalInput) {
+            profesionalInput.addEventListener("change", function () {
+                // Actualizar horarios ocupados al seleccionar profesional
+                actualizarHorariosOcupados();
+            });
+        }
+
+        // Bloquear entrada manual y deshabilitar días no permitidos (para navegadores avanzados)
+        dateInput.addEventListener("click", function () {
+            const minDate = new Date(); // Fecha mínima (hoy)
+            const maxDate = new Date(minDate.getFullYear() + 1, 11, 31); // Fecha máxima (1 año desde hoy)
+            const datesToDisable = []; // Días a deshabilitar
+
+            for (let d = new Date(minDate); d <= maxDate; d.setDate(d.getDate() + 1)) {
+                if (d.getDay() === 0 || d.getDay() === 6) {
+                    datesToDisable.push(new Date(d));
+                }
+            }
+
+            // Bloqueo de entrada manual
+            this.setAttribute("onkeydown", "return false;");
+        });
+
+        // Debugging: Verificar si el elemento 'id_dia' se encuentra correctamente
+        console.log("Elemento 'id_dia':", dateInput);
+    });
+</script>
+
+
+{% endblock content %}
